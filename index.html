@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>1600m Running & Diet Pro Master App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --secondary: #059669;
+            --secondary-light: #ecfdf5;
+            --accent: #f59e0b;
+            --accent-light: #fffbeb;
+            --danger: #ef4444;
+            --danger-light: #fef2f2;
+            --bg-main: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.65;
+            padding-bottom: 95px;
+        }
+
+        /* App Header */
+        .app-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+            color: #ffffff;
+            padding: 20px 18px 24px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 10px 28px rgba(37, 99, 235, 0.28);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .app-title h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+        }
+
+        .live-clock-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.6; }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-25 {
+            background: #f59e0b;
+            color: #0f172a;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        }
+
+
+
+        /* Premium target-date countdown */
+        .target-menu-btn {
+            min-height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 0 10px 0 13px;
+            border: 1px solid rgba(255,255,255,.32);
+            border-radius: 12px;
+            color: #fff;
+            background: linear-gradient(135deg, rgba(15,23,42,.34), rgba(255,255,255,.16));
+            box-shadow: 0 5px 16px rgba(2,6,23,.16), inset 0 1px 0 rgba(255,255,255,.18);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            font-family: inherit;
+            max-width: 170px;
+        }
+        .target-count { font-size: .76rem; font-weight: 800; white-space: nowrap; }
+        .target-dots { font: 800 1.35rem/1 Arial,sans-serif; opacity: .9; transform: translateY(-2px); }
+        .target-menu-btn:active { transform: scale(.96); }
+        .target-modal-backdrop {
+            position: fixed; inset: 0; z-index: 20000;
+            display: none; align-items: center; justify-content: center;
+            padding: 20px; background: rgba(2,6,23,.68);
+            backdrop-filter: blur(9px);
+        }
+        .target-modal-backdrop.show { display: flex; animation: targetFade .18s ease-out; }
+        @keyframes targetFade { from {opacity:0} to {opacity:1} }
+        .target-modal {
+            width: min(100%, 410px); padding: 23px;
+            border-radius: 24px; color: #e2e8f0;
+            background: linear-gradient(145deg,#0f172a,#172554 68%,#0c4a6e);
+            border: 1px solid rgba(125,211,252,.28);
+            box-shadow: 0 24px 70px rgba(0,0,0,.4);
+        }
+        .target-modal-top { display:flex; justify-content:space-between; align-items:center; }
+        .target-modal-icon {
+            width:48px;height:48px;display:grid;place-items:center;border-radius:15px;
+            font-size:1.45rem;background:linear-gradient(135deg,#fbbf24,#f97316);
+            box-shadow:0 8px 22px rgba(245,158,11,.25);
+        }
+        .target-modal-close {
+            width:34px;height:34px;border:1px solid rgba(255,255,255,.18);
+            border-radius:11px;background:rgba(255,255,255,.08);color:#cbd5e1;
+            font-size:1.5rem;cursor:pointer;line-height:1;
+        }
+        .target-modal-eyebrow { margin-top:19px;color:#7dd3fc;font:700 .65rem Poppins,sans-serif;letter-spacing:2px; }
+        .target-modal h2 { margin-top:5px;color:#fff;font-size:1.18rem;font-weight:800; }
+        .target-modal-desc { margin-top:7px;color:#cbd5e1;font-size:.82rem;line-height:1.7; }
+        .target-date-label { display:block;margin:20px 0 8px;color:#e2e8f0;font-size:.78rem;font-weight:700; }
+        .target-date-input {
+            width:100%;padding:13px 12px;border-radius:13px;
+            border:1px solid #475569;background:#0b1222;color:#fff;
+            color-scheme:dark;font:700 .95rem Poppins,sans-serif;outline:none;
+        }
+        .target-date-input:focus { border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.16); }
+        .target-modal-actions { display:flex;gap:10px;margin-top:18px; }
+        .target-clear-btn,.target-save-btn {
+            min-height:45px;border-radius:12px;font:800 .82rem inherit;cursor:pointer;
+        }
+        .target-clear-btn { padding:0 16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#cbd5e1; }
+        .target-save-btn {
+            flex:1;border:0;color:#082f49;
+            background:linear-gradient(135deg,#67e8f9,#38bdf8 55%,#60a5fa);
+            box-shadow:0 7px 18px rgba(14,165,233,.25);
+        }
+        .target-save-btn span { margin-left:5px;font-size:1rem; }
+        .target-modal-foot { margin-top:14px;color:#94a3b8;font-size:.68rem;text-align:center; }
+        @media(max-width:380px) {
+            .target-menu-btn { gap:5px;padding:0 7px 0 9px; }
+            .target-count { font-size:.68rem; }
+        }
+
+        /* Fullscreen Icon Button */
+        .fs-btn {
+            background: rgba(255, 255, 255, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .fs-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .fs-btn.hidden {
+            display: none !important;
+        }
+
+        /* Quick Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            padding: 10px;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 0.92rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-lbl {
+            font-size: 0.68rem;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 18px 14px;
+        }
+
+        /* Training mode dropdown and dedicated jump plans */
+        .training-mode-picker { background: linear-gradient(135deg,#0f172a,#1e3a8a); padding: 14px 16px; border-radius: 16px; margin: 0 0 18px; box-shadow: 0 8px 22px rgba(15,23,42,.14); }
+        .training-mode-picker label { display:block; color:#dbeafe; font-size:.78rem; font-weight:800; margin-bottom:7px; letter-spacing:.2px; }
+        .training-mode-picker select { width:100%; border:1px solid rgba(255,255,255,.25); border-radius:11px; padding:12px 14px; background:#fff; color:#0f172a; font:700 .98rem 'Noto Sans Devanagari',sans-serif; outline:none; }
+        .jump-mode-intro { background:linear-gradient(135deg,#eff6ff,#f0fdf4); border:1px solid #bfdbfe; border-radius:15px; padding:14px; margin-bottom:14px; color:#1e293b; line-height:1.65; }
+        .jump-day-card { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:14px; margin-bottom:10px; box-shadow:0 3px 10px rgba(15,23,42,.04); }
+        .jump-day-card h3 { margin:0 0 7px; color:#0f172a; font-size:1rem; }
+        .jump-day-card p { margin:0; color:#475569; font-size:.88rem; line-height:1.7; }
+        .jump-safety-note { background:#fffbeb; border:1px solid #fcd34d; border-radius:13px; padding:13px; margin-top:14px; color:#92400e; font-size:.84rem; line-height:1.65; }
+
+        /* Tab Sections */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Section Title */
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-head h2 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reset-btn {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid #bfdbfe;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1.5px solid var(--border-color);
+            transition: all 0.25s ease;
+        }
+
+        /* ACTIVE CURRENT TIME SLOT HIGHLIGHT */
+        .time-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .time-card.active-now {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px solid #f59e0b;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.22);
+            transform: scale(1.01);
+        }
+
+        .now-badge {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-left: 6px;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        .time-card.completed {
+            background: #f8fafc;
+            opacity: 0.72;
+        }
+
+        .time-card.completed .card-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .check-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+            font-weight: bold;
+            background: white;
+        }
+
+        .time-card.completed .check-circle {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: white;
+        }
+
+        .time-pill {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 5px;
+        }
+
+        .time-card.active-now .time-pill {
+            background: #f59e0b;
+            color: #0f172a;
+        }
+
+        .card-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .card-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+
+        /* Centered & Slightly Larger Today Day Pill */
+        .day-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 8px 4px 14px;
+            margin-bottom: 12px;
+            scrollbar-width: none;
+        }
+
+        .day-btn.is-today-center {
+            font-size: 0.98rem;
+            padding: 11px 18px;
+            transform: scale(1.08);
+            z-index: 2;
+        }
+
+        /* Shared Audio Box for Standard & Repetition Modes (Mode 1 Only) */
+        .shared-audio-box {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.2);
+            text-align: left;
+        }
+
+
+        .day-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .day-btn {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 9px 15px;
+            border-radius: 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .day-btn.is-today {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: #ffffff;
+            border-color: #047857;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+        }
+
+        .day-btn.active:not(.is-today) {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+        }
+
+        .day-btn.active.is-today {
+            outline: 3px solid #fde047;
+        }
+
+        /* Workout Detail Hero Card */
+        .workout-hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid #334155;
+        }
+
+        .workout-hero.today-hero {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+            border: 2px solid #34d399;
+        }
+
+        .workout-tag {
+            background: var(--accent);
+            color: #000;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .workout-hero h3 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        /* Time & Pace Grid inside Hero */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 12px;
+            border-radius: 14px;
+            margin: 12px 0;
+        }
+
+        .metric-box {
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0 4px;
+        }
+
+        .metric-box:last-child {
+            border-right: none;
+        }
+
+        .metric-val {
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #fde047;
+            display: block;
+        }
+
+        .metric-lbl {
+            font-size: 0.68rem;
+            color: #e2e8f0;
+        }
+
+        /* Detailed Step-by-Step List Inside Hero */
+        .step-checklist {
+            margin-top: 14px;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .step-checklist-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #fde047;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+            font-size: 0.86rem;
+            color: #f8fafc;
+        }
+
+        .step-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .step-num {
+            background: #f59e0b;
+            color: #0f172a;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .explain-box {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 3px solid #38bdf8;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.83rem;
+            color: #e0f2fe;
+        }
+
+        /* All Days Summary Cards */
+        .summary-day-card {
+            padding: 12px 14px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            border: 1.5px solid var(--border-color);
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .summary-day-card.today-row {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 2px solid #10b981;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+
+        .summary-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        /* =========================================
+           ADVANCED STOPWATCH & COUNTDOWN SUITE
+           ========================================= */
+        .stopwatch-suite {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            margin-bottom: 16px;
+            border: 2px solid #334155;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Fullscreen Mode Styling for Stopwatch Suite (Native + CSS Fallback) */
+        .stopwatch-suite:fullscreen,
+        .stopwatch-suite.sw-is-fullscreen {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            border-radius: 0;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            overflow-y: auto;
+            margin: 0;
+        }
+
+        .stopwatch-suite:fullscreen .sw-inner-wrap,
+        .stopwatch-suite.sw-is-fullscreen .sw-inner-wrap {
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .stopwatch-suite:fullscreen .sw-display,
+        .stopwatch-suite.sw-is-fullscreen .sw-display {
+            font-size: 3.3rem;
+        }
+
+        .sw-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .sw-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        /* Mode Selector Tabs inside Stopwatch */
+        .sw-mode-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .sw-mode-btn {
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            padding: 8px 6px;
+            border-radius: 9px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sw-mode-btn.active {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+        }
+
+        .sw-panel {
+            display: none;
+            text-align: center;
+        }
+
+        .sw-panel.active {
+            display: block;
+        }
+
+        .sw-display {
+            font-family: 'Poppins', monospace;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+            margin: 8px 0 14px;
+            text-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+        }
+
+        /* Icon Control Buttons for Stopwatch */
+        .sw-btns {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .sw-icon-btn {
+            border: none;
+            padding: 10px 18px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.12s, box-shadow 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        .sw-icon-btn:active {
+            transform: scale(0.95);
+        }
+
+        .sw-play { background: #10b981; color: #ffffff; }
+        .sw-pause { background: #f59e0b; color: #0f172a; }
+        .sw-save { background: #38bdf8; color: #0f172a; }
+        .sw-reset { background: #ef4444; color: #ffffff; }
+
+        /* Saved Repetitions List (Top to Bottom) */
+        .rep-records-box {
+            margin-top: 14px;
+            max-height: 210px;
+            overflow-y: auto;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: none;
+        }
+
+        .rep-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            margin-bottom: 6px;
+            font-size: 0.84rem;
+        }
+
+        .rep-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .rep-badge-fast {
+            background: #10b981;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .rep-badge-slow {
+            background: #ef4444;
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .rep-badge-same {
+            background: #38bdf8;
+            color: #0f172a;
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        /* Countdown Inputs & Dual Display */
+        .cd-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .cd-input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cd-input-group label {
+            font-size: 0.72rem;
+            color: #94a3b8;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .cd-input {
+            width: 72px;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1.5px solid #475569;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-align: center;
+            font-family: 'Poppins', monospace;
+        }
+
+        .cd-dual-board {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .cd-mini-box {
+            background: rgba(0, 0, 0, 0.25);
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .cd-mini-lbl {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            display: block;
+        }
+
+        .cd-mini-val {
+            font-family: 'Poppins', monospace;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fde047;
+        }
+
+        /* Custom Audio/Video & Voice Countdown Control Panel (ONLY inside Countdown Mode) */
+        .audio-panel {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.2);
+            text-align: left;
+        }
+
+        .audio-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .audio-upload-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+        }
+
+        .audio-file-name {
+            font-size: 0.75rem;
+            color: #fde047;
+            font-weight: 600;
+            max-width: 220px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Voice Countdown Toggle Bar ("3, 2, 1, Stop") */
+        .voice-toggle-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.16);
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .voice-toggle-bar.voice-active {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: #f59e0b;
+        }
+
+        .voice-toggle-btn {
+            border: none;
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .voice-toggle-btn.off {
+            background: #334155;
+            color: #cbd5e1;
+        }
+
+        .voice-toggle-btn.on {
+            background: #f59e0b;
+            color: #0f172a;
+            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+        }
+
+        .video-preview-wrap {
+            display: none;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1.5px solid #38bdf8;
+            background: #000;
+        }
+
+        .video-preview-wrap video {
+            width: 100%;
+            max-height: 180px;
+            display: block;
+        }
+
+        .audio-modes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .audio-mode-option {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            transition: all 0.2s;
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .audio-mode-option.selected {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #10b981;
+            color: #ffffff;
+        }
+
+        .audio-stop-bar {
+            margin-top: 8px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+        }
+
+        /* Water Tracker Widget */
+        .water-widget {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+        }
+
+        .water-btn {
+            background: white;
+            color: #0369a1;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        /* Info Guide Boxes */
+        .guide-box {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 14px;
+            border: 1.5px solid var(--border-color);
+        }
+
+        .guide-box h3 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .guide-step {
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.86rem;
+        }
+
+        .guide-step:last-child {
+            border-bottom: none;
+        }
+
+        .diet-badge {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .badge-green { background: var(--secondary-light); color: var(--secondary); }
+        .badge-amber { background: var(--accent-light); color: #b45309; }
+        .badge-blue { background: var(--primary-light); color: var(--primary); }
+
+        .avoid-card {
+            background: var(--danger-light);
+            border: 1.5px solid #fecaca;
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .avoid-card h4 {
+            color: #b91c1c;
+            font-size: 0.98rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .avoid-card p {
+            font-size: 0.85rem;
+            color: #7f1d1d;
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px 12px;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-top">
+            <div class="app-title">
+                <h1>🏃‍♂️ 1600m फिजिकल मास्टर</h1>
+                <div class="live-clock-bar">
+                    <span class="live-dot"></span>
+                    <span id="live-day-time">लोड हो रहा है...</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="target-menu-btn" id="target-menu-btn" onclick="openTargetDateDialog()" type="button" aria-label="टारगेट डेट सेट करें" title="टारगेट डेट सेट करें">
+                    <span class="target-count" id="target-count">टारगेट सेट करें</span>
+                    <span class="target-dots" aria-hidden="true">⋮</span>
+                </button>
+                <!-- Global App Fullscreen Icon -->
+                <button class="fs-btn" id="global-fs-btn" onclick="enterGlobalFullscreen()" title="पूरा ऐप फुल स्क्रीन करें">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-item">
+                <span class="stat-val" id="header-today-day">आज</span>
+                <span class="stat-lbl">आज का दिन</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-val">4 चक्कर</span>
+                <span class="stat-lbl">400m × 4 = 1600m</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-val">5:00 - 5:40</span>
+                <span class="stat-lbl">टारगेट मिनट</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="target-modal-backdrop" id="target-date-modal" aria-hidden="true">
+        <section class="target-modal" role="dialog" aria-modal="true" aria-labelledby="target-modal-title">
+            <div class="target-modal-top">
+                <div class="target-modal-icon">🎯</div>
+                <button type="button" class="target-modal-close" onclick="closeTargetDateDialog()" aria-label="बंद करें">×</button>
+            </div>
+            <div class="target-modal-eyebrow">YOUR MILESTONE</div>
+            <h2 id="target-modal-title">अपना टारगेट डेट सेट करें</h2>
+            <p class="target-modal-desc">अपनी फिजिकल टेस्ट की तारीख चुनें। होम स्क्रीन पर बचे हुए दिनों की लाइव काउंटडाउन दिखेगी।</p>
+            <label class="target-date-label" for="target-date-input">फिजिकल टेस्ट की तारीख</label>
+            <input type="date" id="target-date-input" class="target-date-input">
+            <div class="target-modal-actions">
+                <button type="button" class="target-clear-btn" onclick="clearTargetDate()">हटाएं</button>
+                <button type="button" class="target-save-btn" onclick="saveTargetDate()">तारीख सेव करें <span>→</span></button>
+            </div>
+            <div class="target-modal-foot">आपकी चुनी हुई तारीख इसी डिवाइस में सेव रहेगी।</div>
+        </section>
+    </div>
+
+    <main class="container">
+
+        <!-- TAB 1: 7-DAY RUNNING SCHEDULE -->
+        <section id="tab-running" class="tab-content active mode-panel">
+            <div class="training-mode-picker">
+                <label for="training-mode-select">अपना ट्रेनिंग मोड चुनें</label>
+                <select id="training-mode-select" onchange="switchTrainingMode(this.value)">
+                    <option value="running" selected>🏃‍♂️ रनिंग</option>
+                    <option value="highjump">🦘 हाई जंप</option>
+                    <option value="longjump">↗️ लॉन्ग जंप</option>
+                </select>
+            </div>
+            <div class="section-head">
+                <h2>⚡ साप्ताहिक 1600m रनिंग प्लान (पूरी स्टेप लिस्ट)</h2>
+            </div>
+
+            <!-- Day Pills (Today Highlighted in Green) -->
+            <div class="day-pills" id="day-pills"></div>
+
+            <!-- Selected Day Full Step-by-Step Breakdown -->
+            <div id="workout-display"></div>
+
+            <!-- ===================================================
+                 MULTI-MODE STOPWATCH & COUNTDOWN SUITE
+                 =================================================== -->
+            <div class="stopwatch-suite" id="stopwatch-suite">
+                <div class="sw-inner-wrap">
+                    <div class="sw-header">
+                        <div class="sw-title">⏱️ प्रो रनिंग स्टॉपवॉच और टाइमर</div>
+                        <!-- Stopwatch Top-Right Fullscreen Toggle Icon -->
+                        <button class="fs-btn" id="sw-fs-btn" onclick="toggleStopwatchFullscreen()" title="स्टॉपवॉच फुल स्क्रीन ऑन / ऑफ करें">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- 3 Mode Switcher Tabs -->
+                    <div class="sw-mode-tabs">
+                        <button class="sw-mode-btn active" onclick="switchSwMode('standard', this)">1. सामान्य स्टॉपवॉच</button>
+                        <button class="sw-mode-btn" onclick="switchSwMode('rep', this)">2. प्रति चक्कर (Rep)</button>
+                        <button class="sw-mode-btn" onclick="switchSwMode('countdown', this)">3. काउंटडाउन मोड</button>
+                    </div>
+
+                    <!-- MODE 1: STANDARD STOPWATCH (Single Play/Pause Toggle Icon, Save Icon, Reset Icon + Mode 1 Audio) -->
+                    <div id="sw-panel-standard" class="sw-panel active">
+                        <div style="font-size: 0.76rem; color: #94a3b8;">लगातार दौड़ (1600m / 3-4km) मापने के लिए</div>
+                        <div class="sw-display" id="std-display">00:00:00.0</div>
+                        <div class="sw-btns">
+                            <!-- Single Play/Pause Toggle Icon Button -->
+                            <button class="sw-icon-btn sw-play" id="std-toggle-btn" onclick="toggleStdSw()" title="प्ले / पॉज">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                <span>प्ले</span>
+                            </button>
+                            <!-- Save Time Icon Button -->
+                            <button class="sw-icon-btn sw-save" onclick="saveStdTime()" title="समय सेव करें">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                <span>सेव</span>
+                            </button>
+                            <!-- Reset Icon Button -->
+                            <button class="sw-icon-btn sw-reset" onclick="resetStdSw()" title="रीसेट करें">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                                <span>रीसेट</span>
+                            </button>
+                        </div>
+                        <div class="rep-records-box" id="std-records-box"></div>
+                        <div class="shared-audio-box" id="shared-audio-slot-std"></div>
+                    </div>
+
+                    <!-- MODE 2: PER-LAP / REPETITION STOPWATCH (NO SAVE ICON - Only Play/Pause & Reset Icons + Mode 1 Audio) -->
+                    <div id="sw-panel-rep" class="sw-panel">
+                        <div style="font-size: 0.76rem; color: #94a3b8;">प्ले करें ➔ पॉज दबाते ही चक्कर का समय अपने आप नीचे लिस्ट में सेव होगा, फिर अगला चक्कर शुरू करें</div>
+                        <div class="sw-display" id="rep-display">00:00.0</div>
+                        <div class="sw-btns">
+                            <!-- Single Play/Pause Toggle Icon Button -->
+                            <button class="sw-icon-btn sw-play" id="rep-toggle-btn" onclick="toggleRepSw()" title="प्ले / पॉज & सेव">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                <span>प्ले</span>
+                            </button>
+                            <!-- Reset Icon Button -->
+                            <button class="sw-icon-btn sw-reset" onclick="clearRepRecords()" title="सभी रिकॉर्ड रीसेट करें">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                                <span>रीसेट</span>
+                            </button>
+                        </div>
+                        <div class="rep-records-box" id="rep-records-box"></div>
+                        <div class="shared-audio-box" id="shared-audio-slot-rep"></div>
+                    </div>
+
+                    <!-- MODE 3: COUNTDOWN TIMER (3-Sec Early Audio/Voice ONLY inside Countdown Mode) -->
+                    <div id="sw-panel-countdown" class="sw-panel">
+                        <div style="font-size: 0.76rem; color: #94a3b8; margin-bottom: 10px;">घंटा, मिनट और सेकंड सेट करें (काउंटडाउन खत्म होने से 3 सेकंड पहले वॉइस/ऑडियो चलेगा)</div>
+                        <div class="cd-inputs" id="cd-inputs-box">
+                            <div class="cd-input-group">
+                                <label>घंटा (Hr)</label>
+                                <input type="number" id="cd-hr" class="cd-input" min="0" max="23" value="0">
+                            </div>
+                            <div class="cd-input-group">
+                                <label>मिनट (Min)</label>
+                                <input type="number" id="cd-min" class="cd-input" min="0" max="59" value="5">
+                            </div>
+                            <div class="cd-input-group">
+                                <label>सेकंड (Sec)</label>
+                                <input type="number" id="cd-sec" class="cd-input" min="0" max="59" value="30">
+                            </div>
+                        </div>
+                        <div class="sw-display" id="cd-display">00:05:30</div>
+                        <div class="sw-btns">
+                            <!-- Single Play/Pause Toggle Icon Button -->
+                            <button class="sw-icon-btn sw-play" id="cd-toggle-btn" onclick="toggleCountdown()" title="काउंटडाउन प्ले / पॉज">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                <span>प्ले</span>
+                            </button>
+                            <!-- Save Icon Button -->
+                            <button class="sw-icon-btn sw-save" onclick="saveCdTime()" title="समय सेव करें">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                                <span>सेव</span>
+                            </button>
+                            <!-- Reset Icon Button -->
+                            <button class="sw-icon-btn sw-reset" onclick="resetCountdown()" title="रीसेट करें">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                                <span>रीसेट</span>
+                            </button>
+                        </div>
+                        <div class="rep-records-box" id="cd-records-box"></div>
+
+                        <!-- Combined Live Status of Both Timers Above -->
+                        <div class="cd-dual-board">
+                            <div class="cd-mini-box">
+                                <span class="cd-mini-lbl">⏱️ सामान्य स्टॉपवॉच (लाइव)</span>
+                                <span class="cd-mini-val" id="sync-std-val">00:00:00.0</span>
+                            </div>
+                            <div class="cd-mini-box">
+                                <span class="cd-mini-lbl">🔁 प्रति चक्कर टाइमर (लाइव)</span>
+                                <span class="cd-mini-val" id="sync-rep-val">00:00.0</span>
+                            </div>
+                        </div>
+
+                        <!-- CUSTOM AUDIO/VIDEO & 3-2-1-STOP VOICE PANEL (EXCLUSIVELY FOR COUNTDOWN MODE) -->
+                        <div class="audio-panel">
+                            <!-- Voice Countdown ("3, 2, 1, Stop") ON/OFF Icon Toggle -->
+                            <div class="voice-toggle-bar" id="voice-toggle-bar">
+                                <div>
+                                    <strong style="font-size:0.8rem; color:#ffffff;">🗣️ वॉइस काउंटडाउन ("3, 2, 1, स्टॉप")</strong>
+                                    <div style="font-size:0.68rem; color:#cbd5e1;" id="voice-status-desc">अभी बंद (OFF) है — बंद रहने पर आपका चुना हुआ ऑडियो चलेगा</div>
+                                </div>
+                                <button type="button" class="voice-toggle-btn off" id="voice-toggle-btn" onclick="toggleVoiceCountdown()">
+                                    <svg id="voice-toggle-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                                    </svg>
+                                    <span id="voice-toggle-text">OFF</span>
+                                </button>
+                            </div>
+
+                            <div class="audio-panel-head">
+                                <!-- Direct File Picker Trigger Button -->
+                                <button type="button" class="audio-upload-btn" onclick="openDirectMediaPicker()">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                    <span>ऑडियो / वीडियो फाइल चुनें</span>
+                                </button>
+                                <input type="file" id="custom-media-input" accept="audio/*,video/*,.mp3,.wav,.ogg,.m4a,.mp4,.mkv,.webm" style="display:none;" onchange="handleMediaUpload(event)">
+                                <span class="audio-file-name" id="audio-file-name">कोई फाइल नहीं चुनी गई (डिफ़ॉल्ट बीप)</span>
+                            </div>
+
+                            <!-- Video Player Preview if a Video file is chosen -->
+                            <div class="video-preview-wrap" id="video-preview-wrap">
+                                <video id="custom-video-player" playsinline></video>
+                            </div>
+
+                            <div class="audio-modes-grid">
+                                <div class="audio-mode-option selected" id="audio-mode-1" onclick="selectAudioMode(1)">
+                                    <input type="radio" name="audioMode" checked style="margin-top:3px;">
+                                    <div>
+                                        <strong>मोड 1: स्टार्ट + 3 सेकंड पहले</strong><br>
+                                        <span style="font-size:0.68rem; opacity:0.85;">काउंटडाउन स्टार्ट करते ही ऑडियो चलेगा और 3 सेकंड पहले भी बजेगा</span>
+                                    </div>
+                                </div>
+                                <div class="audio-mode-option" id="audio-mode-2" onclick="selectAudioMode(2)">
+                                    <input type="radio" name="audioMode" style="margin-top:3px;">
+                                    <div>
+                                        <strong>मोड 2: केवल 3 सेकंड पहले</strong><br>
+                                        <span style="font-size:0.68rem; opacity:0.85;">दौड़ते समय शांत रहेगा, सिर्फ काउंटडाउन खत्म होने से 3 सेकंड पहले बजेगा</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="audio-stop-bar" id="audio-stop-bar">
+                                <span>🔊 ऑडियो / वीडियो चल रहा है...</span>
+                                <button onclick="stopCustomMedia()" style="background:#ef4444; color:white; border:none; padding:4px 10px; border-radius:6px; font-weight:700; cursor:pointer;">रोकें</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- All 7 Days Overview with Today Highlighted -->
+            <div class="section-head" style="margin-top: 18px;">
+                <h2>📅 पूरे सप्ताह का मास्टर चार्ट (आज का दिन हरे रंग में)</h2>
+            </div>
+            <div id="all-days-summary"></div>
+        </section>
+
+        <!-- DEDICATED MODE: HIGH JUMP -->
+        <section id="tab-highjump" class="tab-content mode-panel">
+            <div class="section-head"><h2>🦘 हाई जंप — 7 दिनों का ट्रेनिंग रूटीन</h2></div>
+            <div class="training-mode-picker">
+                <label for="training-mode-select-high">अपना ट्रेनिंग मोड चुनें</label>
+                <select id="training-mode-select-high" onchange="switchTrainingMode(this.value)">
+                    <option value="running">🏃‍♂️ रनिंग</option>
+                    <option value="highjump" selected>🦘 हाई जंप</option>
+                    <option value="longjump">↗️ लॉन्ग जंप</option>
+                </select>
+            </div>
+            <div class="jump-mode-intro"><strong>लक्ष्य:</strong> रन-अप की लय, एक पैर से टेक-ऑफ, घुटने की ड्राइव, शरीर का नियंत्रण और सुरक्षित लैंडिंग बेहतर करना। हर जंप के बीच पर्याप्त आराम रखें; ऊंचाई धीरे-धीरे बढ़ाएं।</div>
+            <div class="jump-day-card"><h3>सोमवार — रन-अप और टेक-ऑफ तकनीक</h3><p>10 मिनट वार्म-अप; 4 × 20 मीटर हल्का कर्व रन-अप; 3 × 5 टेक-ऑफ घुटना-ड्राइव; 4 × 3 नियंत्रित टेक-ऑफ जंप बिना बार के; अंत में हल्की स्ट्रेचिंग।</p></div>
+            <div class="jump-day-card"><h3>मंगलवार — पैरों की ताकत</h3><p>3 × 10 बॉडी-वेट स्क्वाट; 2 × 8 प्रत्येक पैर लंज; 3 × 12 काफ रेज; 3 × 12 ग्लूट ब्रिज; 3 × 20–30 सेकंड प्लैंक। सेट के बीच 60–90 सेकंड आराम। आज ऊंचे जंप नहीं।</p></div>
+            <div class="jump-day-card"><h3>बुधवार — कैंची जंप और बार क्लियरेंस</h3><p>10 मिनट वार्म-अप; 4 × 15–20 मीटर कर्व रन-अप; 4–6 कम ऊंचाई के Scissors Jumps; 3 × 5 घुटना-ड्राइव अभ्यास; हर प्रयास के बाद पूरा आराम।</p></div>
+            <div class="jump-day-card"><h3>गुरुवार — रिकवरी और मोबिलिटी</h3><p>15–20 मिनट आसान वॉक या साइकिल; टखने, कूल्हे और हैमस्ट्रिंग की हल्की मोबिलिटी; 2 × 30 सेकंड प्रत्येक पैर पर बैलेंस। कोई तेज रन-अप या जंप नहीं।</p></div>
+            <div class="jump-day-card"><h3>शुक्रवार — नियंत्रित हाई जंप अभ्यास</h3><p>10 मिनट वार्म-अप; 4 × 20 मीटर कर्व रन-अप; 4–6 कैंची जंप आरामदायक ऊंचाई पर; 3 × 5 टेक-ऑफ ड्रिल। तकनीक साफ रहे तभी अगली ऊंचाई पर जाएं।</p></div>
+            <div class="jump-day-card"><h3>शनिवार — हल्की पावर और तकनीक दोहराव</h3><p>3 × 8 स्क्वाट; 2 × 10 काफ रेज; 3 × 5 हल्के स्किप/बाउंड; 3–4 छोटे रन-अप और टेक-ऑफ रिहर्सल। थकान होने पर जंप छोड़ दें।</p></div>
+            <div class="jump-day-card"><h3>रविवार — पूरा आराम</h3><p>कोई जंप या कठिन एक्सरसाइज नहीं। पर्याप्त नींद लें; चाहें तो 10–15 मिनट आरामदायक वॉक और हल्की स्ट्रेचिंग करें।</p></div>
+            <div class="jump-safety-note"><strong>सुरक्षा:</strong> हाई जंप केवल उचित लैंडिंग मैट पर करें। Fosbury Flop और ऊंचाई वाले प्रयास प्रशिक्षक की निगरानी में ही करें। कठोर जमीन पर पीछे की ओर लैंड न करें। दर्द, चक्कर या असामान्य थकान होने पर अभ्यास रोकें।</div>
+        </section>
+
+        <!-- DEDICATED MODE: LONG JUMP -->
+        <section id="tab-longjump" class="tab-content mode-panel">
+            <div class="section-head"><h2>↗️ लॉन्ग जंप — 7 दिनों का ट्रेनिंग रूटीन</h2></div>
+            <div class="training-mode-picker">
+                <label for="training-mode-select-long">अपना ट्रेनिंग मोड चुनें</label>
+                <select id="training-mode-select-long" onchange="switchTrainingMode(this.value)">
+                    <option value="running">🏃‍♂️ रनिंग</option>
+                    <option value="highjump">🦘 हाई जंप</option>
+                    <option value="longjump" selected>↗️ लॉन्ग जंप</option>
+                </select>
+            </div>
+            <div class="jump-mode-intro"><strong>लक्ष्य:</strong> एकसमान रन-अप, बोर्ड पर सटीक टेक-ऑफ, हवा में संतुलन और रेत में सुरक्षित लैंडिंग। पहले तकनीक और नियंत्रण पर ध्यान दें, दूरी अपने आप धीरे-धीरे बेहतर होगी।</div>
+            <div class="jump-day-card"><h3>सोमवार — रन-अप और टेक-ऑफ</h3><p>10 मिनट वार्म-अप; 4 × 20 मीटर रन-अप अभ्यास; 3 × 5 एक पैर से टेक-ऑफ ड्रिल; 4 नियंत्रित जंप 60–70% प्रयास पर; अंत में हल्की स्ट्रेचिंग।</p></div>
+            <div class="jump-day-card"><h3>मंगलवार — ताकत और स्थिरता</h3><p>3 × 10 स्क्वाट; 2 × 8 प्रत्येक पैर लंज; 3 × 12 काफ रेज; 3 × 12 ग्लूट ब्रिज; 3 × 20–30 सेकंड प्लैंक। सेट के बीच 60–90 सेकंड आराम। आज अधिकतम जंप नहीं।</p></div>
+            <div class="jump-day-card"><h3>बुधवार — लैंडिंग तकनीक</h3><p>10 मिनट वार्म-अप; 3 × 5 खड़े होकर हल्के ब्रॉड जंप; 4–6 छोटी दूरी के नियंत्रित जंप; रेत में दोनों पैर आगे करके उतरने और शरीर आगे लाने का अभ्यास।</p></div>
+            <div class="jump-day-card"><h3>गुरुवार — रिकवरी और मोबिलिटी</h3><p>15–20 मिनट हल्की वॉक या आसान साइकिल; टखने, कूल्हे और हैमस्ट्रिंग की मोबिलिटी; 2 × 30 सेकंड प्रत्येक तरफ बैलेंस। कोई तेज दौड़ या जंप नहीं।</p></div>
+            <div class="jump-day-card"><h3>शुक्रवार — रन-अप के साथ जंप</h3><p>4 × 20–30 मीटर नियंत्रित रन-अप; 3 × 4 टेक-ऑफ ड्रिल; 4–6 जंप 70–80% प्रयास पर; 3–4 लैंडिंग अभ्यास। हर जंप के बीच पूरा आराम लें।</p></div>
+            <div class="jump-day-card"><h3>शनिवार — हल्की स्पीड और तकनीक</h3><p>10 मिनट वार्म-अप; 4 × 30 मीटर तेज लेकिन नियंत्रित रन; 3 × 5 हल्के बाउंड; 3 छोटे रन-अप और बोर्ड पर पैर रखने की सटीकता का अभ्यास। अधिकतम दूरी के जंप न करें।</p></div>
+            <div class="jump-day-card"><h3>रविवार — पूरा आराम</h3><p>जंप ट्रेनिंग और कठिन एक्सरसाइज न करें। पर्याप्त नींद लें; जरूरत हो तो 10–15 मिनट आरामदायक वॉक और हल्की स्ट्रेचिंग करें।</p></div>
+            <div class="jump-safety-note"><strong>सुरक्षा:</strong> जंप केवल समतल, सुरक्षित रेत के गड्ढे में करें। टेक-ऑफ बोर्ड के आसपास फिसलन या बाधा न हो। हर प्रयास के बीच पर्याप्त आराम लें और घुटने, टखने या कमर में दर्द होने पर अभ्यास रोकें।</div>
+        </section>
+
+        <!-- TAB 2: DAILY LIFESTYLE (ACTIVE TIME HIGHLIGHTED) -->
+        <section id="tab-lifestyle" class="tab-content">
+            <div class="water-widget">
+                <div>
+                    <div style="font-size: 0.78rem; opacity: 0.92;">💧 आज का पानी ट्रैकर (लक्ष्य: 16 गिलास = 4 लीटर)</div>
+                    <div style="font-size: 1.25rem; font-weight: 800; margin-top: 2px;">
+                        <span id="water-count">0</span> / 16 गिलास (<span id="water-liters">0.00</span> L)
+                    </div>
+                </div>
+                <button class="water-btn" onclick="addWater()">+ 1 गिलास</button>
+            </div>
+
+            <div class="section-head">
+                <h2>⏰ डेली रूटीन (अभी का समय पीले रंग में)</h2>
+                <button class="reset-btn" onclick="resetChecklist()">रीसेट करें</button>
+            </div>
+
+            <div id="lifestyle-list"></div>
+        </section>
+
+        <!-- TAB 3: WARMUP, BREATHING & FINAL 4 DAYS STRATEGY -->
+        <section id="tab-guide" class="tab-content">
+            <div class="section-head">
+                <h2>🎯 रनिंग तकनीक और जरूरी नियम</h2>
+            </div>
+
+            <div class="guide-box">
+                <h3>🔥 1. दौड़ से पहले 10 मिनट वार्म-अप (अनिवार्य)</h3>
+                <div class="guide-step"><strong>• 0 से 4 मिनट:</strong> बिल्कुल धीमी जॉगिंग (ताकि शरीर गर्म हो और मांसपेशियों में खून का संचार बढ़े)।</div>
+                <div class="guide-step"><strong>• 4 से 7 मिनट:</strong> डायनामिक स्ट्रेचिंग — हाई-नीज (घुटने ऊपर उठाना 30 सेकंड), बट-किक्स (एड़ी हिप्स से लगाना 30 सेकंड), और लेग स्विंग्स।</div>
+                <div class="guide-step"><strong>• 7 से 10 मिनट:</strong> 50-50 मीटर के 2 हल्के स्ट्राइड्स (70% स्पीड से दौड़ना) और 1 मिनट गहरी सांस लेना।</div>
+            </div>
+
+            <div class="guide-box">
+                <h3>🫁 2. दौड़ते समय सांस लेने का सही तरीका (सांस न फूले)</h3>
+                <div class="guide-step"><strong>• 2:2 रिदम नियम:</strong> 2 कदम दौड़ते हुए नाक और मुंह दोनों से गहरी सांस अंदर लें, और अगले 2 कदमों में सांस बाहर छोड़ें।</div>
+                <div class="guide-step"><strong>• पेट से सांस लें (Belly Breathing):</strong> केवल छाती से छोटी-छोटी सांस न लें, गहरी सांस लें ताकि फेफड़ों में पूरी ऑक्सीजन जाए और पेट में दर्द (Side Stitch) न हो।</div>
+                <div class="guide-step"><strong>• बॉडी पोस्चर:</strong> कंधे ढीले रखें, मुट्ठी हल्की बंद रखें, और शरीर को हल्का सा आगे झुका कर पंजों (Mid-foot) के बल दौड़ें।</div>
+            </div>
+
+            <div class="guide-box">
+                <h3>🏁 3. 1600m (4 चक्कर) की रेस रणनीति (5:15 मिनट टारगेट)</h3>
+                <div class="guide-step"><strong>• पहला चक्कर (400m) — 1 मिनट 15 सेकंड:</strong> भीड़ के साथ बहुत तेज न भागें। अपनी लय (Rhythm) सेट करें।</div>
+                <div class="guide-step"><strong>• दूसरा चक्कर (800m) — 1 मिनट 20 सेकंड:</strong> एक समान गति बनाए रखें और सांसों पर कंट्रोल रखें।</div>
+                <div class="guide-step"><strong>• तीसरा चक्कर (1200m) — 1 मिनट 22 सेकंड:</strong> यह सबसे कठिन चक्कर होता है; मानसिक रूप से मजबूत रहें और कदम छोटे न होने दें।</div>
+                <div class="guide-step"><strong>• चौथा चक्कर (1600m) — 1 मिनट 15 सेकंड:</strong> आखिरी 200 मीटर में पूरी ताकत झोंक दें (फिनिशिंग किक)।</div>
+            </div>
+
+            <div class="guide-box" style="border-color: #f59e0b; background: #fffbeb;">
+                <h3 style="color: #b45309;">⏳ 4. फिजिकल टेस्ट से आखिरी 4 दिन पहले क्या करें?</h3>
+                <div class="guide-step"><strong>• 4 दिन पहले:</strong> सिर्फ 1.5 किमी हल्की जॉगिंग और स्ट्रेचिंग।</div>
+                <div class="guide-step"><strong>• 3 दिन पहले:</strong> 1 किमी हल्की जॉगिंग + 100 मीटर के 2 हल्के स्ट्राइड्स।</div>
+                <div class="guide-step"><strong>• 2 दिन और 1 दिन पहले:</strong> <strong>पूर्ण आराम (Complete Rest)</strong>। कोई दौड़ नहीं, भरपूर पानी पिएं, कार्बोहाइड्रेट (रोटी, चावल, केला) लें और 8 घंटे सोएं।</div>
+            </div>
+
+            <div class="guide-box" style="border-color: #0ea5e9; background: #f0f9ff;">
+                <h3 style="color: #0369a1;">🦘 5. हाई जंप और लॉन्ग जंप: तकनीक व जरूरी एक्सरसाइज</h3>
+                <div class="guide-step"><strong>हाई जंप के मुख्य पॉइंट:</strong> रन-अप की लय बनाए रखें, टेक-ऑफ एक पैर से करें, घुटना और दोनों हाथ ऊपर ले जाएं। शुरुआत में कैंची (Scissors) जंप और छोटे रन-अप से तकनीक सीखें। पीठ के बल बार पार करने वाली Fosbury Flop तकनीक केवल सही मैट और कोच की निगरानी में करें।</div>
+                <div class="guide-step"><strong>लॉन्ग जंप के मुख्य पॉइंट:</strong> रन-अप के कदम नियमित रखें, टेक-ऑफ बोर्ड पर एक पैर से जोर लगाएं, हवा में घुटने आगे लाएं और लैंडिंग के समय दोनों पैर आगे करके एड़ियों पर उतरें। उतरते समय शरीर को आगे लाएं ताकि पीछे हाथ न टिके।</div>
+                <div class="guide-step"><strong>दोनों के लिए बेसिक एक्सरसाइज:</strong> स्क्वाट, लंज, काफ रेज, ग्लूट ब्रिज, प्लैंक, हाई-नीज, स्किपिंग और नियंत्रित छोटे बाउंड्स। हर रेप साफ तकनीक से करें; दर्द होने पर तुरंत रोकें।</div>
+            </div>
+
+            <div class="guide-box" style="border-color: #16a34a; background: #f0fdf4;">
+                <h3 style="color: #15803d;">📅 6. हाई जंप + लॉन्ग जंप का 7-दिन का साप्ताहिक रूटीन</h3>
+                <div class="guide-step"><strong>सोमवार — लॉन्ग जंप तकनीक:</strong> 8–10 मिनट वार्म-अप; 4 × 20 मीटर रन-अप अभ्यास; 3 × 5 टेक-ऑफ ड्रिल (एक पैर से हल्की उछाल); 4–6 नियंत्रित जंप 60–70% प्रयास पर; अंत में 2 × 10 स्क्वाट और हल्की स्ट्रेचिंग।</div>
+                <div class="guide-step"><strong>मंगलवार — ताकत और स्थिरता:</strong> 3 × 10 स्क्वाट; 2 × 8 प्रत्येक पैर लंज; 3 × 12 काफ रेज; 3 × 12 ग्लूट ब्रिज; 3 × 20–30 सेकंड प्लैंक। सेट के बीच 60–90 सेकंड आराम। आज अधिकतम जंप नहीं।</div>
+                <div class="guide-step"><strong>बुधवार — हाई जंप तकनीक:</strong> 8–10 मिनट वार्म-अप; 4 × 20 मीटर हल्का कर्व रन-अप; 3 × 5 टेक-ऑफ घुटना-ड्राइव अभ्यास; 4–6 कैंची जंप कम ऊंचाई पर। सुरक्षित लैंडिंग मैट और प्रशिक्षक की निगरानी जरूरी।</div>
+                <div class="guide-step"><strong>गुरुवार — रिकवरी और मोबिलिटी:</strong> 15–20 मिनट हल्की वॉक या आसान साइकिल; टखने, कूल्हे और हैमस्ट्रिंग की हल्की मोबिलिटी; 2 × 30 सेकंड प्रत्येक तरफ बैलेंस अभ्यास। कोई तेज दौड़ या जंप नहीं।</div>
+                <div class="guide-step"><strong>शुक्रवार — लॉन्ग जंप अभ्यास:</strong> 4 × 20–30 मीटर नियंत्रित रन-अप; 3 × 4 टेक-ऑफ ड्रिल; 4–6 जंप 70–80% प्रयास पर; लैंडिंग तकनीक के 3–4 अभ्यास। हर जंप के बीच पूरा आराम लें।</div>
+                <div class="guide-step"><strong>शनिवार — हाई जंप + हल्की पावर:</strong> 4 × 15–20 मीटर कर्व रन-अप; 4–6 कम ऊंचाई के कैंची जंप; 2 × 8 स्क्वाट; 2 × 10 काफ रेज। थकान होने पर जंप की संख्या घटाएं; ऊंचाई जबरदस्ती न बढ़ाएं।</div>
+                <div class="guide-step"><strong>रविवार — पूरा आराम:</strong> जंप ट्रेनिंग और कठिन एक्सरसाइज न करें। पर्याप्त नींद लें; जरूरत हो तो 10–15 मिनट आरामदायक वॉक और हल्की स्ट्रेचिंग करें।</div>
+            </div>
+
+            <div class="guide-box" style="border-color: #f59e0b; background: #fffbeb;">
+                <h3 style="color: #b45309;">⚠️ 7. जंप ट्रेनिंग में सुरक्षा और प्रोग्रेशन</h3>
+                <div class="guide-step">• हर सेशन से पहले 8–10 मिनट हल्की दौड़, डायनामिक वार्म-अप और 2–3 आसान अभ्यास करें; अंत में 5 मिनट धीमी चाल और हल्की स्ट्रेचिंग करें।</div>
+                <div class="guide-step">• शुरुआती 2 सप्ताह तकनीक और कम ऊंचाई/दूरी पर ध्यान दें। जब लैंडिंग और टेक-ऑफ सही हों तभी धीरे-धीरे प्रयास बढ़ाएं; हर दिन अधिकतम दूरी या ऊंचाई का प्रयास न करें।</div>
+                <div class="guide-step">• हाई जंप में उचित लैंडिंग मैट और लॉन्ग जंप में समतल, सुरक्षित रेत का गड्ढा जरूरी है। कठोर जमीन पर जंप न करें।</div>
+                <div class="guide-step">• यह जंप रूटीन आपके कठिन 1600m रनिंग सेशन के साथ अतिरिक्त थकान पैदा कर सकता है। दोनों को एक ही दिन पूरी तीव्रता से न करें; जरूरत पड़ने पर जंप की मात्रा आधी करें या रिकवरी दिन लें। घुटने, टखने, कमर में दर्द, चक्कर या असामान्य सांस फूलने पर अभ्यास रोकें।</div>
+            </div>
+        </section>
+
+        <!-- TAB 4: DIET & LIMCEE GUIDE -->
+        <section id="tab-diet" class="tab-content">
+            <div class="section-head">
+                <h2>🥗 देसी डाइट और Limcee प्लान</h2>
+            </div>
+
+            <div class="card">
+                <span class="diet-badge badge-amber">🌅 सुबह दौड़ से 20 मिनट पहले (5:00 AM)</span>
+                <div class="card-title">प्री-वर्कआउट इंस्टेंट एनर्जी</div>
+                <div class="card-desc">1 पका हुआ केला <strong>अथवा</strong> 5 भीगे बादाम + 10 किशमिश + 1 गिलास पानी। (खाली पेट स्प्रिंट न लगाएं)।</div>
+            </div>
+
+            <div class="card">
+                <span class="diet-badge badge-green">💪 सुबह दौड़ के तुरंत बाद (7:15 AM - सबसे जरूरी)</span>
+                <div class="card-title">पोस्ट-वर्कआउट रिकवरी डाइट</div>
+                <div class="card-desc">
+                    • पसीना सूखने पर <strong>1 गिलास नींबू पानी (थोड़ा काला नमक + 1 चम्मच गुड़/शहद)</strong> या नारियल पानी।<br>
+                    • 30 मिनट बाद: रात भर भीगे हुए <strong>1 मुट्ठी काले चने + 1 मुट्ठी मूंगफली + अंकुरित मूंग + छोटा टुकड़ा गुड़</strong>।<br>
+                    • प्रोटीन के लिए: 2 उबले अंडे या 50-100 ग्राम पनीर या 1 गिलास दूध।
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="diet-badge badge-blue">🍛 दोपहर का खाना (1:00 – 2:00 PM) + Limcee</span>
+                <div class="card-title">संपूर्ण लंच व विटामिन C</div>
+                <div class="card-desc">
+                    • 3-4 रोटी, थोड़ा चावल, 1 कटोरी गाढ़ी दाल, हरी सब्जी, सलाद (चुकंदर, गाजर, खीरा) और 1 कटोरी दही/छाछ।<br>
+                    • <strong>Limcee (500 mg):</strong> लंच के बाद रोज़ <strong>सिर्फ 1 गोली</strong> चूसकर खाएं और बाद में सादे पानी से कुल्ला जरूर करें।
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="diet-badge badge-amber">☕ शाम का नाश्ता (4:30 – 5:00 PM)</span>
+                <div class="card-title">इवनिंग एनर्जी स्नैक</div>
+                <div class="card-desc">1 मुट्ठी भुने चने और गुड़, या 2 उबले आलू (हल्का काला नमक डालकर), या 1 केला।</div>
+            </div>
+
+            <div class="card">
+                <span class="diet-badge badge-blue">🌙 रात का खाना (8:00 – 8:30 PM)</span>
+                <div class="card-title">हल्का डिनर + रिकवरी दूध</div>
+                <div class="card-desc">
+                    • 2-3 रोटी और हल्की सब्जी या दाल (सोने से 2 घंटे पहले खाएं ताकि सुबह पेट साफ रहे)।<br>
+                    • रात 9:30 बजे सोने से पहले <strong>1 गिलास गुनगुना दूध</strong> (चुटकी भर हल्दी मिलाकर)।
+                </div>
+            </div>
+
+            <div class="avoid-card">
+                <h4>🚫 अगले 25 दिन इन चीजों से सख्त परहेज करें</h4>
+                <p>मैदा, समोसा-पकौड़ी, ज्यादा तेल-मसाला, कोल्ड ड्रिंक्स, ज्यादा मीठा, और पैकेट वाले चिप्स। यह फेफड़ों की क्षमता कम करते हैं और पैरों में भारीपन लाते हैं।</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('running', this)">
+            <span class="nav-icon">🏃‍♂️</span>
+            <span>रनिंग प्लान</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('lifestyle', this)">
+            <span class="nav-icon">⏰</span>
+            <span>डेली रूटीन</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('guide', this)">
+            <span class="nav-icon">🎯</span>
+            <span>तकनीक/नियम</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('diet', this)">
+            <span class="nav-icon">🥗</span>
+            <span>डाइट चार्ट</span>
+        </button>
+    </nav>
+
+    <script>
+        // Target-date countdown (isolated from existing workout/timer logic)
+        const TARGET_DATE_KEY = 'run_physical_target_date_v1';
+
+        function getLocalDateKey(date) {
+            return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+        }
+
+        function refreshTargetCountdown() {
+            const savedDate = localStorage.getItem(TARGET_DATE_KEY);
+            const label = document.getElementById('target-count');
+            if (!savedDate) {
+                label.textContent = 'टारगेट सेट करें';
+                return;
+            }
+            const parts = savedDate.split('-').map(Number);
+            const target = new Date(parts[0], parts[1]-1, parts[2]);
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            const days = Math.round((target.getTime() - today.getTime()) / 86400000);
+            if (days > 1) label.textContent = `🔥 ${days} दिन बाकी`;
+            else if (days === 1) label.textContent = '🔥 1 दिन बाकी';
+            else if (days === 0) label.textContent = '🎯 आज फिजिकल है';
+            else label.textContent = 'टारगेट डेट बीत गई';
+        }
+
+        function openTargetDateDialog() {
+            const modal = document.getElementById('target-date-modal');
+            document.getElementById('target-date-input').value = localStorage.getItem(TARGET_DATE_KEY) || '';
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden','false');
+        }
+
+        function closeTargetDateDialog() {
+            const modal = document.getElementById('target-date-modal');
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden','true');
+        }
+
+        function saveTargetDate() {
+            const input = document.getElementById('target-date-input');
+            if (!input.value) {
+                input.focus();
+                return;
+            }
+            const chosen = new Date(input.value + 'T00:00:00');
+            if (Number.isNaN(chosen.getTime())) return;
+            localStorage.setItem(TARGET_DATE_KEY, input.value);
+            refreshTargetCountdown();
+            closeTargetDateDialog();
+        }
+
+        function clearTargetDate() {
+            localStorage.removeItem(TARGET_DATE_KEY);
+            refreshTargetCountdown();
+            closeTargetDateDialog();
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeTargetDateDialog();
+        });
+        document.addEventListener('click', event => {
+            if (event.target && event.target.id === 'target-date-modal') closeTargetDateDialog();
+        });
+        refreshTargetCountdown();
+        setInterval(refreshTargetCountdown, 60000);
+        // ============================================================
+        // 1. FULLSCREEN MANAGEMENT (GLOBAL & STOPWATCH TOGGLE IN SAME SPOT)
+        // ============================================================
+        const ENTER_FS_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>`;
+        const EXIT_FS_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"></path></svg>`;
+
+        let swDedicatedFullscreen = false;
+
+        function enterGlobalFullscreen() {
+            const elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(() => {});
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            }
+        }
+
+        function updateSwFsButtonUI(isSwFs) {
+            const swBtn = document.getElementById('sw-fs-btn');
+            if (isSwFs) {
+                swBtn.innerHTML = EXIT_FS_SVG;
+                swBtn.title = "फुल स्क्रीन बंद करें (Exit Fullscreen)";
+            } else {
+                swBtn.innerHTML = ENTER_FS_SVG;
+                swBtn.title = "स्टॉपवॉच फुल स्क्रीन ऑन करें";
+            }
+        }
+
+        function toggleStopwatchFullscreen() {
+            const swElem = document.getElementById('stopwatch-suite');
+            const fsElement = document.fullscreenElement || document.webkitFullscreenElement;
+
+            if (!swDedicatedFullscreen) {
+                swDedicatedFullscreen = true;
+                swElem.classList.add('sw-is-fullscreen');
+                updateSwFsButtonUI(true);
+
+                if (fsElement !== swElem) {
+                    if (swElem.requestFullscreen) {
+                        swElem.requestFullscreen().catch(() => {});
+                    } else if (swElem.webkitRequestFullscreen) {
+                        swElem.webkitRequestFullscreen();
+                    }
+                }
+            } else {
+                swDedicatedFullscreen = false;
+                swElem.classList.remove('sw-is-fullscreen');
+                updateSwFsButtonUI(false);
+
+                if (fsElement === swElem) {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen().catch(() => {});
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    }
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', handleFullscreenChange);
+        document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+
+        function handleFullscreenChange() {
+            const fsElement = document.fullscreenElement || document.webkitFullscreenElement;
+            const globalBtn = document.getElementById('global-fs-btn');
+            const swElem = document.getElementById('stopwatch-suite');
+
+            if (!fsElement) {
+                swDedicatedFullscreen = false;
+                swElem.classList.remove('sw-is-fullscreen');
+                globalBtn.classList.remove('hidden');
+                updateSwFsButtonUI(false);
+            } else if (fsElement === document.documentElement) {
+                globalBtn.classList.add('hidden');
+                if (!swDedicatedFullscreen) {
+                    updateSwFsButtonUI(false);
+                }
+            } else if (fsElement === swElem) {
+                swDedicatedFullscreen = true;
+                swElem.classList.add('sw-is-fullscreen');
+                updateSwFsButtonUI(true);
+            }
+        }
+
+        // ============================================================
+        // 2. CRYSTAL-CLEAR STEP-BY-STEP 7-DAY RUNNING PLAN
+        // ============================================================
+        const runningData = [
+            {
+                day: "सोमवार",
+                tag: "स्टैमिना बिल्डिंग (Endurance)",
+                title: "एंड्योरेंस रन: 3 से 4 किलोमीटर लगातार दौड़",
+                totalTime: "20 – 25 मिनट",
+                lapPace: "1 मि. 45 से. / 400m",
+                restTime: "बिना रुके लगातार",
+                steps: [
+                    "<strong>स्टेप 1 (वार्म-अप - 10 मिनट):</strong> दौड़ शुरू करने से पहले 5 मिनट पैदल चलें व हल्की जॉगिंग करें, फिर 5 मिनट पैरों की स्ट्रेचिंग करें।",
+                    "<strong>स्टेप 2 (मुख्य दौड़ - 3 से 4 किमी लगातार):</strong> अब 400 मीटर के ग्राउंड के <strong>8 से 10 चक्कर</strong> बिना रुके, एक ही आरामदायक रफ्तार से लगाएं।",
+                    "<strong>स्टेप 3 ('400m में 1 मिनट 45 सेकंड' का असली मतलब समझें):</strong> इसका मतलब यह नहीं कि आपको 400 मीटर दौड़कर रुक जाना है। इसका मतलब है आपकी <strong>स्पीड (रफ्तार)</strong> इतनी रखनी है कि जब आप लगातार 3-4 किमी दौड़ रहे हों, तो आपका हर 1 चक्कर (400 मीटर) लगभग 1 मिनट 45 सेकंड में पूरा हो (यानी न बहुत तेज स्प्रिंट मारना है, न ही पैदल चलना है—मध्यम रफ्तार रखनी है ताकि 4 किमी 20-25 मिनट में पूरा हो जाए)।",
+                    "<strong>स्टेप 4 (कूल-डाउन - 10 मिनट):</strong> 4 किमी पूरा होने पर अचानक बैठें नहीं, 5 मिनट पैदल चलें और गहरी सांस लें।"
+                ],
+                meaningNote: "सरल भाषा में: सोमवार को सिर्फ 1 बार में लगातार 3 से 4 किलोमीटर दौड़ना है। बीच में रुकना नहीं है। रफ्तार इतनी रखें कि सांस न फूले और आप आराम से 20-25 मिनट तक दौड़ते रहें।"
+            },
+            {
+                day: "मंगलवार",
+                tag: "स्पीड वर्कआउट (सबसे जरूरी)",
+                title: "400 मीटर × 4 से 5 सेट (स्पीड रिपीटेशन)",
+                totalTime: "25 – 30 मिनट (रेस्ट सहित)",
+                lapPace: "1 मि. 10 से. – 1 मि. 18 से.",
+                restTime: "हर सेट बाद 1.5 – 2 मिनट",
+                steps: [
+                    "<strong>स्टेप 1 (वार्म-अप - 10 मिनट):</strong> 2 चक्कर धीमी जॉगिंग और स्ट्रेचिंग करें ताकि मांसपेशियां तेज दौड़ने के लिए तैयार हो जाएं।",
+                    "<strong>स्टेप 2 (पहला रिपीटेशन - 400m):</strong> स्टॉपवॉच (प्रति चक्कर मोड) चालू करें और ग्राउंड का <strong>1 चक्कर (400 मीटर)</strong> अपनी 85-90% तेज रफ्तार से दौड़ें। लक्ष्य: 1 मिनट 10 सेकंड से 1 मिनट 18 सेकंड।",
+                    "<strong>स्टेप 3 (ब्रेक / रिकवरी):</strong> 400m पूरा होते ही स्टॉपवॉच पॉज करें। अब <strong>1 मिनट 30 सेकंड से 2 मिनट तक पैदल चलें</strong> (बैठें नहीं) और लंबी सांस लेकर धड़कन सामान्य करें।",
+                    "<strong>स्टेप 4 (दोहराव - कुल 4 से 5 चक्कर):</strong> इसी तरह बारी-बारी से कुल <strong>4 से 5 चक्कर (400m × 5)</strong> लगाएं। ध्यान रखें कि पांचवां चक्कर भी पहले चक्कर जितनी ही तेजी से पूरा हो।",
+                    "<strong>स्टेप 5 (कूल-डाउन - 5 मिनट):</strong> सभी सेट पूरे होने पर 5 मिनट पैदल चलें और पैरों की स्ट्रेचिंग करें।"
+                ],
+                meaningNote: "सरल भाषा में: मंगलवार को लगातार नहीं दौड़ना है। 1 चक्कर (400m) तेज दौड़ना है ➔ 2 मिनट पैदल चलकर आराम करना है ➔ फिर दूसरा चक्कर तेज दौड़ना है। ऐसा 4 से 5 बार करना है।"
+            },
+            {
+                day: "बुधवार",
+                tag: "रिकवरी + कोर व लेग स्ट्रेंथ",
+                title: "2 किमी धीमी जॉगिंग + बॉडी स्ट्रेंथ एक्सरसाइज",
+                totalTime: "30 – 35 मिनट कुल",
+                lapPace: "2 मि. 00 से. / 400m (धीमी)",
+                restTime: "एक्सरसाइज बीच 30-45 सेकंड",
+                steps: [
+                    "<strong>स्टेप 1 (धीमी जॉगिंग - 2 किमी):</strong> ग्राउंड के <strong>5 चक्कर (2 किलोमीटर)</strong> बिल्कुल धीमी गति (हर चक्कर लगभग 2 मिनट में) से दौड़ें। इसका मकसद मंगलवार की थकान को निकालना है।",
+                    "<strong>स्टेप 2 (स्क्वाट्स / दंड-बैठक - 3 सेट):</strong> पैरों और जांघों में ताकत बढ़ाने के लिए 20 स्क्वाट्स × 3 सेट लगाएं (हर सेट के बाद 30 सेकंड आराम)।",
+                    "<strong>स्टेप 3 (लंजेस / Lunges - 2 सेट):</strong> एक पैर आगे रखकर झुकने वाली एक्सरसाइज—हर पैर से 15 बार × 2 सेट करें।",
+                    "<strong>स्टेप 4 (प्लैंक / Plank - 3 सेट):</strong> पेट और कमर (Core) की मजबूती के लिए कोहनियों के बल शरीर को सीधा रखें—45 सेकंड × 3 सेट।",
+                    "<strong>स्टेप 5 (पुश-अप्स - 3 सेट):</strong> दौड़ते समय हाथों की स्विंग मजबूत रखने के लिए 15 पुश-अप्स × 3 सेट लगाएं।"
+                ],
+                meaningNote: "सरल भाषा में: बुधवार को कोई तेज दौड़ नहीं है। सिर्फ 2 किमी (5 चक्कर) बहुत धीरे-धीरे दौड़ना है और उसके बाद 15 मिनट पेट व पैरों की कसरत करनी है।"
+            },
+            {
+                day: "गुरुवार",
+                tag: "पेस कंट्रोल (Tempo Run)",
+                title: "टेम्पो रन: 2 किलोमीटर (5 चक्कर) एक समान गति से",
+                totalTime: "9 – 10 मिनट लगातार",
+                lapPace: "1 मि. 25 से. – 1 मि. 30 से.",
+                restTime: "बिना रुके (एक समान गति)",
+                steps: [
+                    "<strong>स्टेप 1 (वार्म-अप - 10 मिनट):</strong> हल्की जॉगिंग और स्ट्रेचिंग से शरीर गर्म करें।",
+                    "<strong>स्टेप 2 (मुख्य टेम्पो रन - 2 किमी / 5 चक्कर):</strong> बिना रुके लगातार <strong>5 चक्कर (2000 मीटर)</strong> लगाएं। आपकी रफ्तार न सोमवार जितनी धीमी हो और न मंगलवार जितनी तेज—यह मध्यम से तेज (लगभग 80% स्पीड) होनी चाहिए।",
+                    "<strong>स्टेप 3 (रफ्तार पर नियंत्रण):</strong> कोशिश करें कि आपका हर 1 चक्कर (400m) ठीक <strong>1 मिनट 25 सेकंड से 1 मिनट 30 सेकंड</strong> के बीच पूरा हो (यानी कुल 2 किमी लगभग 9 से 9.5 मिनट में पूरा हो)।",
+                    "<strong>स्टेप 4 (कूल-डाउन - 10 मिनट):</strong> दौड़ खत्म होने के बाद 5 मिनट टहलें और स्ट्रेचिंग करें।"
+                ],
+                meaningNote: "सरल भाषा में: गुरुवार को 5 चक्कर (2 किमी) लगातार दौड़ना है, लेकिन सोमवार से थोड़ी तेज रफ्तार में। हर चक्कर लगभग 1 मिनट 28 सेकंड में पूरा करने की कोशिश करें।"
+            },
+            {
+                day: "शुक्रवार",
+                tag: "फिनिशिंग पावर (Sprint)",
+                title: "200 मीटर × 6 स्प्रिंट (आखिरी 200m की तेज रफ्तार)",
+                totalTime: "20 – 25 मिनट (रेस्ट सहित)",
+                lapPace: "32 से 36 सेकंड / 200m",
+                restTime: "हर स्प्रिंट बाद 1 मिनट (60 से.)",
+                steps: [
+                    "<strong>स्टेप 1 (वार्म-अप - 10 मिनट):</strong> 2 चक्कर जॉगिंग और पैरों की अच्छी स्ट्रेचिंग करें क्योंकि आज पूरी ताकत से स्प्रिंट मारना है।",
+                    "<strong>स्टेप 2 (पहला स्प्रिंट - 200 मीटर):</strong> ग्राउंड का <strong>आधा चक्कर (200 मीटर)</strong> अपनी 95% पूरी ताकत से तेज दौड़ें। घुटने ऊपर उठाएं और हाथ तेजी से चलाएं। लक्ष्य: 32 से 36 सेकंड।",
+                    "<strong>स्टेप 3 (1 मिनट आराम):</strong> 200m पूरा होते ही घड़ी रोकें और ठीक <strong>60 सेकंड (1 मिनट)</strong> पैदल चलकर सांस लें।",
+                    "<strong>स्टेप 4 (कुल 6 सेट पूरे करें):</strong> इसी तरह बारी-बारी से कुल <strong>6 बार (200m × 6)</strong> तेज स्प्रिंट लगाएं। छठे (आखिरी) सेट में अपनी 100% जान लगा दें।",
+                    "<strong>स्टेप 5 (कूल-डाउन - 5 मिनट):</strong> अंत में 5 मिनट पैदल चलें और पैरों को ढीला छोड़ें।"
+                ],
+                meaningNote: "सरल भाषा में: शुक्रवार को आधा चक्कर (200m) पूरी जान लगाकर तेज भागना है ➔ 1 मिनट रुकना है ➔ फिर आधा चक्कर तेज भागना है। ऐसा कुल 6 बार करना है।"
+            },
+            {
+                day: "शनिवार",
+                tag: "टाइम ट्रायल / परीक्षा का दिन",
+                title: "1600 मीटर फुल टेस्ट (4 चक्कर भर्ती की तरह)",
+                totalTime: "लक्ष्य: 5 मि. 00 से. – 5 मि. 40 से.",
+                lapPace: "1 मि. 15 से. – 1 मि. 25 से.",
+                restTime: "दौड़ बाद 15 मिनट कूल-डाउन",
+                steps: [
+                    "<strong>स्टेप 1 (वार्म-अप - 10 मिनट):</strong> 1 चक्कर बहुत धीमी जॉगिंग और हल्की स्ट्रेचिंग करें (खुद को थकाएं नहीं)।",
+                    "<strong>स्टेप 2 (1600m फाइनल रेस - 4 चक्कर):</strong> सामान्य स्टॉपवॉच चालू करें और ठीक <strong>4 चक्कर (1600 मीटर)</strong> वैसे ही दौड़ें जैसे भर्ती के दिन दौड़ना है।",
+                    "<strong>स्टेप 3 (चक्कर-वार समय प्लान):</strong> पहला चक्कर 1:15 में, दूसरा 1:20 में, तीसरा 1:22 में, और चौथे चक्कर के आखिरी 200m में पूरी ताकत लगाकर 1:15 में खत्म करें।",
+                    "<strong>स्टेप 4 (रिकॉर्ड और विश्लेषण):</strong> अपनी कुल टाइमिंग नोट करें और देखें कि पिछले शनिवार से कितने सेकंड का सुधार हुआ है।"
+                ],
+                meaningNote: "सरल भाषा में: शनिवार आपकी परीक्षा का दिन है। बिना रुके 4 चक्कर (1600m) पूरे दम से दौड़ें और अपनी असली टाइमिंग चेक करें।"
+            },
+            {
+                day: "रविवार",
+                tag: "पूर्ण आराम (Complete Rest)",
+                title: "कम्प्लीट रेस्ट और बॉडी रिकवरी",
+                totalTime: "0 मिनट दौड़ (पूर्ण आराम)",
+                lapPace: "कोई दौड़ नहीं",
+                restTime: "पूरा दिन आराम",
+                steps: [
+                    "<strong>स्टेप 1 (कोई दौड़ नहीं):</strong> रविवार को ग्राउंड नहीं जाना है और बिल्कुल भी नहीं दौड़ना है।",
+                    "<strong>स्टेप 2 (तेल मालिश):</strong> सुबह या रात में सरसों के हल्के गुनगुने तेल से पैरों, पिंडलियों (Calves) और जांघों की हल्की मालिश करें।",
+                    "<strong>स्टेप 3 (अच्छी डाइट और नींद):</strong> दिन भर में 4 लीटर पानी पिएं, पौष्टिक खाना खाएं और दिन में 45 मिनट व रात में 8 घंटे की गहरी नींद लें।"
+                ],
+                meaningNote: "सरल भाषा में: 6 दिन की कड़ी मेहनत के बाद रविवार को शरीर को रिपेयर होने के लिए छुट्टी देना जरूरी है, तभी सोमवार को पैरों में नई ताकत आएगी।"
+            }
+        ];
+
+        // ============================================================
+        // 3. DAILY LIFESTYLE DATA WITH TIME RANGES
+        // ============================================================
+        const lifestyleData = [
+            { start: 4.5, end: 5.5, time: "सुबह 4:30 – 5:30 बजे", title: "उठना, पानी और प्री-वर्कआउट", desc: "उठते ही 1-2 गिलास गुनगुना या सामान्य पानी पिएं। फ्रेश होकर दौड़ से 20 मिनट पहले 1 केला या 5 भीगे बादाम खाएं।" },
+            { start: 5.5, end: 7.25, time: "सुबह 5:30 – 7:15 बजे", title: "मुख्य रनिंग प्रैक्टिस", desc: "10 मिनट वार्म-अप, आज के दिन का निर्धारित वर्कआउट, और अंत में 10 मिनट स्ट्रेचिंग व कूल-डाउन।" },
+            { start: 7.25, end: 10.5, time: "सुबह 7:15 – 8:30 बजे", title: "रिकवरी ड्रिंक और हेवी नाश्ता", desc: "पसीना सूखने पर नींबू पानी/नारियल पानी पिएं। 30 मिनट बाद भीगे चने, मूंगफली, गुड़ और अंडे/पनीर/दूध लें।" },
+            { start: 10.5, end: 13.0, time: "सुबह 10:30 – 11:30 बजे", title: "मिड-मॉर्निंग फल और पानी", desc: "1-2 गिलास पानी पिएं और कोई मौसमी फल (संतरा, आंवला, सेब या अमरूद) खाएं।" },
+            { start: 13.0, end: 14.5, time: "दोपहर 1:00 – 2:00 बजे", title: "दोपहर का खाना (लंच) + Limcee", desc: "रोटी, चावल, गाढ़ी दाल, हरी सब्जी, सलाद और दही। खाने के बाद 1 गोली Limcee लें (पानी से कुल्ला करें)।" },
+            { start: 14.5, end: 16.5, time: "दोपहर 2:30 – 3:30 बजे", title: "पावर नैप (दोपहर का आराम)", desc: "मांसपेशियों की रिकवरी के लिए 30 से 45 मिनट की झपकी लें (1 घंटे से ज्यादा न सोएं)।" },
+            { start: 16.5, end: 19.5, time: "शाम 4:30 – 6:30 बजे", title: "शाम का नाश्ता व हल्की स्ट्रेचिंग", desc: "भुने चने-गुड़ खाएं। शाम 5:30 बजे हल्की जॉगिंग, प्लैंक, पुश-अप्स और स्ट्रेचिंग करें (तेज न दौड़ें)।" },
+            { start: 19.5, end: 21.5, time: "रात 8:00 – 8:30 बजे", title: "रात का हल्का खाना (डिनर)", desc: "2-3 रोटी और हल्की सब्जी/दाल। सोने से कम से कम 2 घंटे पहले खाना खा लें।" },
+            { start: 21.5, end: 24.0, time: "रात 9:30 – 10:00 बजे", title: "हल्दी दूध और गहरी नींद", desc: "सोने से पहले 1 गिलास गर्म दूध पिएं और 10 बजे तक सो जाएं। 7-8 घंटे की गहरी नींद अनिवार्य है।" },
+            { start: 0.0, end: 4.5, time: "रात 10:00 – सुबह 4:30 बजे", title: "रिकवरी स्लीप (गहरी नींद का समय)", desc: "इस समय शरीर की मांसपेशियां रिपेयर होती हैं और स्टैमिना विकसित होता है। मोबाइल से दूर रहें और सोएं।" }
+        ];
+
+        function getTodayIndex() {
+            const jsDay = new Date().getDay();
+            return jsDay === 0 ? 6 : jsDay - 1;
+        }
+
+        const todayIdx = getTodayIndex();
+        let selectedDayIdx = todayIdx;
+
+        // Live Clock
+        function updateLiveClock() {
+            const now = new Date();
+            const daysHindi = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
+            const dayName = daysHindi[now.getDay()];
+            let hours = now.getHours();
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            const displayHours = hours % 12 || 12;
+
+            document.getElementById('live-day-time').innerText = `${dayName} • ${displayHours}:${minutes}:${seconds} ${ampm}`;
+            document.getElementById('header-today-day').innerText = dayName;
+        }
+        setInterval(updateLiveClock, 1000);
+        updateLiveClock();
+
+        // Render Running Schedule
+        function renderRunning() {
+            const pillsContainer = document.getElementById('day-pills');
+            // Arrange days so today sits in the middle with earlier days on left and upcoming days on right
+            const orderedIndices = [];
+            const half = Math.floor(runningData.length / 2);
+            for (let offset = -half; offset <= (runningData.length - 1 - half); offset++) {
+                const idx = (todayIdx + offset + runningData.length) % runningData.length;
+                orderedIndices.push(idx);
+            }
+            pillsContainer.innerHTML = orderedIndices.map((idx) => {
+                const d = runningData[idx];
+                const isToday = idx === todayIdx;
+                const isActive = idx === selectedDayIdx;
+                return `
+                    <button id="day-pill-btn-${idx}" class="day-btn ${isToday ? 'is-today is-today-center' : ''} ${isActive ? 'active' : ''}" onclick="selectDay(${idx})">
+                        ${d.day} ${isToday ? '(आज)' : ''}
+                    </button>
+                `;
+            }).join('');
+            setTimeout(() => {
+                const todayBtn = document.getElementById('day-pill-btn-' + todayIdx);
+                if (todayBtn) {
+                    todayBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            }, 50);
+
+            const current = runningData[selectedDayIdx];
+            const isSelectedToday = selectedDayIdx === todayIdx;
+
+            const stepsHtml = current.steps.map((st, i) => `
+                <div class="step-item">
+                    <div class="step-num">${i + 1}</div>
+                    <div>${st}</div>
+                </div>
+            `).join('');
+
+            document.getElementById('workout-display').innerHTML = `
+                <div class="workout-hero ${isSelectedToday ? 'today-hero' : ''}">
+                    <span class="workout-tag">${isSelectedToday ? '⭐ आज का वर्कआउट • ' : ''}${current.day} • ${current.tag}</span>
+                    <h3>${current.title}</h3>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-val">${current.totalTime}</span>
+                            <span class="metric-lbl">कुल समय</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val">${current.lapPace}</span>
+                            <span class="metric-lbl">रफ्तार (Pace)</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-val">${current.restTime}</span>
+                            <span class="metric-lbl">आराम / ब्रेक</span>
+                        </div>
+                    </div>
+
+                    <div class="step-checklist">
+                        <div class="step-checklist-title">📋 ${current.day} को क्या-क्या और कैसे दौड़ना है (पूरी लिस्ट):</div>
+                        ${stepsHtml}
+                    </div>
+
+                    <div class="explain-box">
+                        <strong>💡 आसान शब्दों में सार:</strong> ${current.meaningNote}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('all-days-summary').innerHTML = runningData.map((d, idx) => {
+                const isToday = idx === todayIdx;
+                return `
+                    <div class="summary-day-card ${isToday ? 'today-row' : ''}" onclick="selectDayAndScroll(${idx})">
+                        <div class="summary-top">
+                            <strong style="font-size: 0.95rem; color: ${isToday ? '#065f46' : '#0f172a'};">
+                                ${d.day} ${isToday ? '🟢 (आज का दिन)' : ''}
+                            </strong>
+                            <span style="font-size: 0.72rem; background: ${isToday ? '#059669' : '#eff6ff'}; color: ${isToday ? '#ffffff' : '#2563eb'}; padding: 3px 9px; border-radius: 10px; font-weight: 700;">
+                                ${d.tag}
+                            </span>
+                        </div>
+                        <div style="font-size: 0.86rem; font-weight: 600; color: #1e293b;">${d.title}</div>
+                        <div style="font-size: 0.78rem; color: #475569; margin-top: 3px;">
+                            ⏱️ समय: <strong>${d.totalTime}</strong> | रफ्तार: <strong>${d.lapPace}</strong>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectDay(idx) {
+            selectedDayIdx = idx;
+            renderRunning();
+        }
+
+        function selectDayAndScroll(idx) {
+            selectedDayIdx = idx;
+            renderRunning();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Lifestyle Checklist with Active Current Time Highlight
+        let checkedItems = JSON.parse(localStorage.getItem('run_checklist_v3') || '{}');
+
+        function getCurrentDecimalHour() {
+            const now = new Date();
+            return now.getHours() + now.getMinutes() / 60;
+        }
+
+        function renderLifestyle() {
+            const currentHour = getCurrentDecimalHour();
+            const container = document.getElementById('lifestyle-list');
+
+            container.innerHTML = lifestyleData.map((item, idx) => {
+                const isDone = checkedItems[idx] ? 'completed' : '';
+                const isNow = currentHour >= item.start && currentHour < item.end;
+                return `
+                    <div class="card time-card ${isDone} ${isNow ? 'active-now' : ''}" onclick="toggleCheck(${idx})">
+                        <div class="check-circle">${checkedItems[idx] ? '✓' : ''}</div>
+                        <div style="width: 100%;">
+                            <div>
+                                <span class="time-pill">${item.time}</span>
+                                ${isNow ? '<span class="now-badge">अभी का समय</span>' : ''}
+                            </div>
+                            <div class="card-title">${item.title}</div>
+                            <div class="card-desc">${item.desc}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleCheck(idx) {
+            checkedItems[idx] = !checkedItems[idx];
+            localStorage.setItem('run_checklist_v3', JSON.stringify(checkedItems));
+            renderLifestyle();
+        }
+
+        function resetChecklist() {
+            checkedItems = {};
+            localStorage.setItem('run_checklist_v3', JSON.stringify(checkedItems));
+            renderLifestyle();
+        }
+
+        // Water Tracker
+        let waterGlasses = parseInt(localStorage.getItem('run_water_v3') || '0');
+        function updateWaterUI() {
+            document.getElementById('water-count').innerText = waterGlasses;
+            document.getElementById('water-liters').innerText = (waterGlasses * 0.25).toFixed(2);
+        }
+        function addWater() {
+            waterGlasses = waterGlasses >= 16 ? 0 : waterGlasses + 1;
+            localStorage.setItem('run_water_v3', waterGlasses);
+            updateWaterUI();
+        }
+
+        // ============================================================
+        // 4. VOICE COUNTDOWN ("3, 2, 1, STOP") & CUSTOM MEDIA ENGINE (COUNTDOWN ONLY)
+        // ============================================================
+        let customAudioObj = null;
+        let customMediaType = 'none';
+        let selectedAudioMode = 1;
+        let voiceCountdownEnabled = false;
+
+        const VOICE_ON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+        const VOICE_OFF_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+
+        function toggleVoiceCountdown() {
+            voiceCountdownEnabled = !voiceCountdownEnabled;
+            const bar = document.getElementById('voice-toggle-bar');
+            const btn = document.getElementById('voice-toggle-btn');
+            const desc = document.getElementById('voice-status-desc');
+
+            if (voiceCountdownEnabled) {
+                bar.classList.add('voice-active');
+                btn.className = 'voice-toggle-btn on';
+                btn.innerHTML = `${VOICE_ON_SVG}<span>ON</span>`;
+                desc.innerText = 'अभी चालू (ON) है — आखिरी 3 सेकंड में "3, 2, 1, स्टॉप" बोलेगा';
+            } else {
+                bar.classList.remove('voice-active');
+                btn.className = 'voice-toggle-btn off';
+                btn.innerHTML = `${VOICE_OFF_SVG}<span>OFF</span>`;
+                desc.innerText = 'अभी बंद (OFF) है — बंद रहने पर आपका चुना हुआ ऑडियो चलेगा';
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            }
+        }
+
+        function speakWord(text) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.rate = 1.05;
+            utter.pitch = 1.0;
+            utter.volume = 1.0;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function openDirectMediaPicker() {
+            const fileInput = document.getElementById('custom-media-input');
+            fileInput.value = '';
+            fileInput.click();
+        }
+
+        function handleMediaUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            stopCustomMedia();
+            if (customAudioObj) {
+                customAudioObj = null;
+            }
+
+            const fileURL = URL.createObjectURL(file);
+            const videoWrap = document.getElementById('video-preview-wrap');
+            const videoEl = document.getElementById('custom-video-player');
+
+            if (file.type.startsWith('video/')) {
+                customMediaType = 'video';
+                videoEl.src = fileURL;
+                videoWrap.style.display = 'block';
+                videoEl.onended = () => {
+                    document.getElementById('audio-stop-bar').style.display = 'none'; const sBar = document.getElementById('shared-audio-stop-bar'); if (sBar) sBar.style.display = 'none';
+                };
+                document.getElementById('audio-file-name').innerText = "🎬 " + file.name; refreshAudioFileLabels();
+            } else {
+                customMediaType = 'audio';
+                videoWrap.style.display = 'none';
+                videoEl.removeAttribute('src');
+                customAudioObj = new Audio(fileURL);
+                customAudioObj.onended = () => {
+                    document.getElementById('audio-stop-bar').style.display = 'none'; const sBar = document.getElementById('shared-audio-stop-bar'); if (sBar) sBar.style.display = 'none';
+                };
+                document.getElementById('audio-file-name').innerText = "🎵 " + file.name; refreshAudioFileLabels();
+            }
+        }
+
+        function selectAudioMode(modeNum) {
+            selectedAudioMode = modeNum;
+            document.getElementById('audio-mode-1').classList.toggle('selected', modeNum === 1);
+            document.getElementById('audio-mode-2').classList.toggle('selected', modeNum === 2);
+            document.querySelector('#audio-mode-1 input').checked = (modeNum === 1);
+            document.querySelector('#audio-mode-2 input').checked = (modeNum === 2);
+        }
+
+        function playCustomMediaFile() {
+            if (customMediaType === 'video') {
+                const videoEl = document.getElementById('custom-video-player');
+                videoEl.currentTime = 0;
+                videoEl.play().then(() => {
+                    document.getElementById('audio-stop-bar').style.display = 'flex'; const sBar = document.getElementById('shared-audio-stop-bar'); if (sBar) sBar.style.display = 'flex';
+                }).catch(() => {});
+            } else if (customMediaType === 'audio' && customAudioObj) {
+                customAudioObj.currentTime = 0;
+                customAudioObj.play().then(() => {
+                    document.getElementById('audio-stop-bar').style.display = 'flex'; const sBar = document.getElementById('shared-audio-stop-bar'); if (sBar) sBar.style.display = 'flex';
+                }).catch(() => {});
+            } else {
+                // Built-in beep fallback if no custom media is uploaded
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.35, ctx.currentTime);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 1.0);
+                } catch (e) {}
+            }
+        }
+
+        // Triggered ONLY inside Countdown Mode
+        function triggerCountdownMediaAlert(eventType) {
+            if (eventType === 'start') {
+                // Only play on start if Mode 1 is selected AND Voice Countdown is OFF (or if custom audio is added in Mode 1)
+                if (selectedAudioMode === 1 && !voiceCountdownEnabled && customMediaType !== 'none') {
+                    playCustomMediaFile();
+                }
+            } else if (eventType === 'warning3s') {
+                // When 3 seconds remain in Countdown Mode:
+                // If Voice Countdown is OFF, play the added audio/video file
+                if (!voiceCountdownEnabled) {
+                    playCustomMediaFile();
+                }
+            }
+        }
+
+        function stopCustomMedia() {
+            if (customAudioObj) {
+                customAudioObj.pause();
+                customAudioObj.currentTime = 0;
+            }
+            const videoEl = document.getElementById('custom-video-player');
+            if (videoEl) {
+                videoEl.pause();
+                videoEl.currentTime = 0;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            document.getElementById('audio-stop-bar').style.display = 'none'; const sBar = document.getElementById('shared-audio-stop-bar'); if (sBar) sBar.style.display = 'none';
+        }
+
+        // ============================================================
+        // 5. ADVANCED STOPWATCH & COUNTDOWN SUITE
+        // ============================================================
+        const PLAY_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg><span>प्ले</span>`;
+        const PAUSE_ICON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg><span>पॉज</span>`;
+
+        function switchSwMode(mode, btn) {
+            document.querySelectorAll('.sw-mode-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.sw-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('sw-panel-' + mode).classList.add('active');
+            syncSharedAudioSlots(mode);
+        }
+
+        const SHARED_AUDIO_TEMPLATE_HTML = `
+            <div class="audio-panel-head">
+                <button type="button" class="audio-upload-btn" onclick="openDirectMediaPicker()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <span>ऑडियो / वीडियो फाइल चुनें</span>
+                </button>
+                <span class="audio-file-name" id="shared-audio-name"></span>
+            </div>
+            <div class="audio-mode-option selected" style="cursor:default;">
+                <input type="radio" checked disabled style="margin-top:3px;">
+                <div>
+                    <strong>मोड 1: स्टार्ट पर ऑडियो</strong><br>
+                    <span style="font-size:0.68rem; opacity:0.85;">टाइमर स्टार्ट करते ही आपका चुना हुआ ऑडियो/वीडियो चलेगा</span>
+                </div>
+            </div>
+            <div class="audio-stop-bar" id="shared-audio-stop-bar">
+                <span>🔊 ऑडियो / वीडियो चल रहा है...</span>
+                <button onclick="stopCustomMedia()" style="background:#ef4444; color:white; border:none; padding:4px 10px; border-radius:6px; font-weight:700; cursor:pointer;">रोकें</button>
+            </div>
+        `;
+
+        function syncSharedAudioSlots(mode) {
+            const stdSlot = document.getElementById('shared-audio-slot-std');
+            const repSlot = document.getElementById('shared-audio-slot-rep');
+            if (stdSlot) stdSlot.innerHTML = '';
+            if (repSlot) repSlot.innerHTML = '';
+
+            if (mode === 'standard' && stdSlot) {
+                stdSlot.innerHTML = SHARED_AUDIO_TEMPLATE_HTML;
+            } else if (mode === 'rep' && repSlot) {
+                repSlot.innerHTML = SHARED_AUDIO_TEMPLATE_HTML;
+            }
+            refreshAudioFileLabels();
+        }
+
+        function refreshAudioFileLabels() {
+            const mainLabel = document.getElementById('audio-file-name');
+            const sharedLabel = document.getElementById('shared-audio-name');
+            const currentText = mainLabel ? mainLabel.innerText : 'कोई फाइल नहीं चुनी गई (डिफ़ॉल्ट बीप)';
+            if (sharedLabel) sharedLabel.innerText = currentText;
+        }
+
+
+        // --- MODE 1: STANDARD STOPWATCH (NO 3-sec audio trigger here) ---
+        let stdInterval = null;
+        let stdStartTime = 0;
+        let stdElapsed = 0;
+        let stdSavedList = [];
+
+        function formatHMS(ms) {
+            const totalTenths = Math.floor(ms / 100);
+            const tenths = totalTenths % 10;
+            const totalSeconds = Math.floor(totalTenths / 10);
+            const secs = String(totalSeconds % 60).padStart(2, '0');
+            const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+            const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, '0');
+            return `${hrs}:${mins}:${secs}.${tenths}`;
+        }
+
+        function updateStdUI() {
+            const formatted = formatHMS(stdElapsed);
+            document.getElementById('std-display').innerText = formatted;
+            document.getElementById('sync-std-val').innerText = formatted;
+        }
+
+        function toggleStdSw() {
+            const btn = document.getElementById('std-toggle-btn');
+            if (stdInterval) {
+                clearInterval(stdInterval);
+                stdInterval = null;
+                btn.className = "sw-icon-btn sw-play";
+                btn.innerHTML = PLAY_ICON_SVG;
+            } else {
+                playCustomMediaFile();
+                stdStartTime = Date.now() - stdElapsed;
+                stdInterval = setInterval(() => {
+                    stdElapsed = Date.now() - stdStartTime;
+                    updateStdUI();
+                }, 100);
+                btn.className = "sw-icon-btn sw-pause";
+                btn.innerHTML = PAUSE_ICON_SVG;
+            }
+        }
+
+        function saveStdTime() {
+            if (stdElapsed <= 0) return;
+            stdSavedList.push(stdElapsed);
+            const box = document.getElementById('std-records-box');
+            box.style.display = 'block';
+            box.innerHTML = stdSavedList.map((t, i) => `
+                <div class="rep-row">
+                    <strong style="color:#38bdf8;">सेव रिकॉर्ड #${i + 1}</strong>
+                    <strong style="font-family:'Poppins',monospace; color:#fde047;">${formatHMS(t)}</strong>
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function resetStdSw() {
+            clearInterval(stdInterval);
+            stdInterval = null;
+            stdElapsed = 0;
+            stdSavedList = [];
+            updateStdUI();
+            const btn = document.getElementById('std-toggle-btn');
+            btn.className = "sw-icon-btn sw-play";
+            btn.innerHTML = PLAY_ICON_SVG;
+            const box = document.getElementById('std-records-box');
+            box.innerHTML = '';
+            box.style.display = 'none';
+        }
+
+        // --- MODE 2: PER-LAP / REPETITION STOPWATCH (NO SAVE ICON, NO 3-sec audio trigger here) ---
+        let repInterval = null;
+        let repStartTime = 0;
+        let repElapsed = 0;
+        let repList = [];
+
+        function formatMS(ms) {
+            const totalTenths = Math.floor(ms / 100);
+            const tenths = totalTenths % 10;
+            const totalSeconds = Math.floor(totalTenths / 10);
+            const secs = String(totalSeconds % 60).padStart(2, '0');
+            const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            return `${mins}:${secs}.${tenths}`;
+        }
+
+        function updateRepUI() {
+            const formatted = formatMS(repElapsed);
+            document.getElementById('rep-display').innerText = formatted;
+            document.getElementById('sync-rep-val').innerText = formatted;
+        }
+
+        function toggleRepSw() {
+            const btn = document.getElementById('rep-toggle-btn');
+            if (repInterval) {
+                clearInterval(repInterval);
+                repInterval = null;
+                if (repElapsed > 0) {
+                    repList.push(repElapsed);
+                    renderRepList();
+                    repElapsed = 0;
+                    updateRepUI();
+                }
+                btn.className = "sw-icon-btn sw-play";
+                btn.innerHTML = PLAY_ICON_SVG;
+            } else {
+                playCustomMediaFile();
+                repStartTime = Date.now() - repElapsed;
+                repInterval = setInterval(() => {
+                    repElapsed = Date.now() - repStartTime;
+                    updateRepUI();
+                }, 100);
+                btn.className = "sw-icon-btn sw-pause";
+                btn.innerHTML = PAUSE_ICON_SVG;
+            }
+        }
+
+        function renderRepList() {
+            const box = document.getElementById('rep-records-box');
+            if (repList.length === 0) {
+                box.style.display = 'none';
+                box.innerHTML = '';
+                return;
+            }
+            box.style.display = 'block';
+            box.innerHTML = repList.map((timeMs, index) => {
+                let statusBadge = `<span class="rep-badge-same">पहला चक्कर</span>`;
+                if (index > 0) {
+                    const prevMs = repList[index - 1];
+                    const diffSec = ((timeMs - prevMs) / 1000).toFixed(1);
+                    if (timeMs < prevMs) {
+                        statusBadge = `<span class="rep-badge-fast">⚡ ${Math.abs(diffSec)}s तेज</span>`;
+                    } else if (timeMs > prevMs) {
+                        statusBadge = `<span class="rep-badge-slow">🐢 +${diffSec}s धीमा</span>`;
+                    } else {
+                        statusBadge = `<span class="rep-badge-same">बराबर स्पीड</span>`;
+                    }
+                }
+                return `
+                    <div class="rep-row">
+                        <div>
+                            <strong style="color: #38bdf8;">चक्कर (Rep) #${index + 1}</strong>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <strong style="font-family: 'Poppins', monospace; font-size: 0.95rem; color: #fde047;">${formatMS(timeMs)}</strong>
+                            ${statusBadge}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function clearRepRecords() {
+            clearInterval(repInterval);
+            repInterval = null;
+            repElapsed = 0;
+            repList = [];
+            updateRepUI();
+            renderRepList();
+            const btn = document.getElementById('rep-toggle-btn');
+            btn.className = "sw-icon-btn sw-play";
+            btn.innerHTML = PLAY_ICON_SVG;
+        }
+
+        // --- MODE 3: COUNTDOWN TIMER (3-Second Before End Audio / Voice "3, 2, 1, Stop") ---
+        let cdInterval = null;
+        let cdRemainingSec = 330;
+        let cdSavedList = [];
+        let cd3SecTriggered = false;
+
+        function formatCountdown(totalSec) {
+            const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+            const secs = String(totalSec % 60).padStart(2, '0');
+            return `${hrs}:${mins}:${secs}`;
+        }
+
+        function readCountdownInputs() {
+            const h = Math.max(0, parseInt(document.getElementById('cd-hr').value) || 0);
+            const m = Math.max(0, parseInt(document.getElementById('cd-min').value) || 0);
+            const s = Math.max(0, parseInt(document.getElementById('cd-sec').value) || 0);
+            return (h * 3600) + (m * 60) + s;
+        }
+
+        ['cd-hr', 'cd-min', 'cd-sec'].forEach(id => {
+            document.getElementById(id).addEventListener('input', () => {
+                if (!cdInterval) {
+                    cdRemainingSec = readCountdownInputs();
+                    cd3SecTriggered = false;
+                    document.getElementById('cd-display').innerText = formatCountdown(cdRemainingSec);
+                }
+            });
+        });
+
+        function handleCountdownSecondTick(secLeft) {
+            if (voiceCountdownEnabled) {
+                // Voice Countdown Mode ON: Speak "3", "2", "1", "Stop" automatically in last 3 seconds
+                if (secLeft === 3) speakWord("3");
+                else if (secLeft === 2) speakWord("2");
+                else if (secLeft === 1) speakWord("1");
+                else if (secLeft === 0) speakWord("Stop");
+            } else {
+                // Voice Countdown Mode OFF: Trigger added audio/video 3 seconds before end
+                if (secLeft <= 3 && secLeft > 0 && !cd3SecTriggered) {
+                    cd3SecTriggered = true;
+                    triggerCountdownMediaAlert('warning3s');
+                }
+            }
+        }
+
+        function toggleCountdown() {
+            const btn = document.getElementById('cd-toggle-btn');
+            if (cdInterval) {
+                clearInterval(cdInterval);
+                cdInterval = null;
+                btn.className = "sw-icon-btn sw-play";
+                btn.innerHTML = PLAY_ICON_SVG;
+            } else {
+                if (cdRemainingSec <= 0) {
+                    cdRemainingSec = readCountdownInputs();
+                    cd3SecTriggered = false;
+                }
+                if (cdRemainingSec <= 0) return;
+
+                triggerCountdownMediaAlert('start');
+                if (cdRemainingSec <= 3) {
+                    handleCountdownSecondTick(cdRemainingSec);
+                }
+
+                document.getElementById('cd-display').innerText = formatCountdown(cdRemainingSec);
+                btn.className = "sw-icon-btn sw-pause";
+                btn.innerHTML = PAUSE_ICON_SVG;
+
+                cdInterval = setInterval(() => {
+                    cdRemainingSec--;
+                    document.getElementById('cd-display').innerText = formatCountdown(cdRemainingSec);
+
+                    handleCountdownSecondTick(cdRemainingSec);
+
+                    if (cdRemainingSec <= 0) {
+                        clearInterval(cdInterval);
+                        cdInterval = null;
+                        btn.className = "sw-icon-btn sw-play";
+                        btn.innerHTML = PLAY_ICON_SVG;
+                    }
+                }, 1000);
+            }
+        }
+
+        function saveCdTime() {
+            cdSavedList.push(cdRemainingSec);
+            const box = document.getElementById('cd-records-box');
+            box.style.display = 'block';
+            box.innerHTML = cdSavedList.map((sec, i) => `
+                <div class="rep-row">
+                    <strong style="color:#38bdf8;">काउंटडाउन सेव #${i + 1}</strong>
+                    <strong style="font-family:'Poppins',monospace; color:#fde047;">${formatCountdown(sec)}</strong>
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function resetCountdown() {
+            clearInterval(cdInterval);
+            cdInterval = null;
+            cdRemainingSec = readCountdownInputs();
+            cd3SecTriggered = false;
+            cdSavedList = [];
+            document.getElementById('cd-display').innerText = formatCountdown(cdRemainingSec);
+            const btn = document.getElementById('cd-toggle-btn');
+            btn.className = "sw-icon-btn sw-play";
+            btn.innerHTML = PLAY_ICON_SVG;
+            const box = document.getElementById('cd-records-box');
+            box.innerHTML = '';
+            box.style.display = 'none';
+            stopCustomMedia();
+        }
+
+        // Training mode dropdown: Running / High Jump / Long Jump
+        function switchTrainingMode(mode) {
+            const panelIds = { running: 'tab-running', highjump: 'tab-highjump', longjump: 'tab-longjump' };
+            if (!panelIds[mode]) return;
+            document.querySelectorAll('.mode-panel').forEach(panel => panel.classList.remove('active'));
+            document.getElementById(panelIds[mode]).classList.add('active');
+            ['training-mode-select','training-mode-select-high','training-mode-select-long'].forEach(id => {
+                const select = document.getElementById(id);
+                if (select) select.value = mode;
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Tab Navigation
+        function switchTab(tabName, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize All
+        renderRunning();
+        syncSharedAudioSlots('standard');
+        renderLifestyle();
+        updateWaterUI();
+        setInterval(renderLifestyle, 60000);
+    </script>
+</body>
+</html>
